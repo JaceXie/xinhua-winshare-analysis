@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新华文轩 00811 深度分析 — 巴菲特神谕分析师</title>
+<meta name="description" content="融合巴菲特投资哲学与现代多维分析框架的新华文轩（HKEX: 00811）深度分析报告">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2EDE8; --bg-alt: #EBE4DD; --surface: #FFFFFF; --surface-hover: #F9F6F3;
+  --border: #D8CFCA; --border-accent: #C4A882; --text: #4A433E; --text-secondary: #7A726B;
+  --text-dim: #A09890; --heading: #3A3330;
+  --morandi-rose: #C9A9A0; --morandi-sage: #A3B0A0; --morandi-sand: #C4A882;
+  --morandi-blue: #9EB0BC; --morandi-mauve: #B0A0B0; --morandi-clay: #BEA898;
+  --morandi-olive: #A0A890; --morandi-stone: #B0AAA0;
+  --accent: #8B7355; --accent-light: rgba(139,115,85,0.08); --accent-border: rgba(139,115,85,0.2);
+  --green: #7A9E7E; --green-bg: rgba(122,158,126,0.1); --red: #BF7B6E; --red-bg: rgba(191,123,110,0.1);
+  --yellow: #C4A060; --yellow-bg: rgba(196,160,96,0.1); --blue: #7E9BB0; --blue-bg: rgba(126,155,176,0.1);
+  --table-header-bg: #EDE7E1; --table-stripe: rgba(0,0,0,0.02); --table-hover: rgba(139,115,85,0.06);
+  --shadow-sm: 0 1px 3px rgba(74,67,62,0.06); --shadow-md: 0 4px 12px rgba(74,67,62,0.08);
+  --shadow-lg: 0 8px 32px rgba(74,67,62,0.1);
+  --badge-buy-bg: rgba(122,158,126,0.15); --badge-buy-text: #5A7E5E;
+  --badge-sell-bg: rgba(191,123,110,0.15); --badge-sell-text: #9E5A4E;
+  --badge-hold-bg: rgba(196,160,96,0.15); --badge-hold-text: #8E7030;
+  --radius: 12px; --radius-sm: 8px; --radius-lg: 16px;
+  --content-width: 900px; --sidebar-width: 260px;
+}
+[data-theme="dark"] {
+  --bg: #262320; --bg-alt: #2E2A27; --surface: #33302D; --surface-hover: #3B3734;
+  --border: #4A4540; --border-accent: #8B7355; --text: #E0D8D0; --text-secondary: #B0A89E;
+  --text-dim: #807870; --heading: #F0E8E0;
+  --accent: #C4A882; --accent-light: rgba(196,168,130,0.1); --accent-border: rgba(196,168,130,0.25);
+  --morandi-rose: #C9A9A0; --morandi-sage: #8EA088; --morandi-sand: #C4A882;
+  --morandi-blue: #8AA0B0; --morandi-mauve: #A090A0;
+  --green: #8EB892; --green-bg: rgba(142,184,146,0.12); --red: #D08878; --red-bg: rgba(208,136,120,0.12);
+  --yellow: #D4B070; --yellow-bg: rgba(212,176,112,0.12); --blue: #8EAEC0; --blue-bg: rgba(142,174,192,0.12);
+  --table-header-bg: #3B3734; --table-stripe: rgba(255,255,255,0.02); --table-hover: rgba(196,168,130,0.08);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2); --shadow-md: 0 4px 12px rgba(0,0,0,0.25);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.3);
+  --badge-buy-bg: rgba(142,184,146,0.18); --badge-buy-text: #8EB892;
+  --badge-sell-bg: rgba(208,136,120,0.18); --badge-sell-text: #D08878;
+  --badge-hold-bg: rgba(212,176,112,0.18); --badge-hold-text: #D4B070;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .4s,color .3s}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .4s,border-color .3s}
+[data-theme="light"] .topbar{background:rgba(255,255,255,.9)}
+[data-theme="dark"] .topbar{background:rgba(51,48,45,.9)}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.topbar-brand{display:flex;align-items:center;gap:10px;font-family:'Noto Serif SC',serif;font-size:1rem;font-weight:600;color:var(--heading);text-decoration:none}
+.topbar-brand .logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--morandi-sand),var(--morandi-rose));display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.topbar-meta{font-size:.75rem;color:var(--text-dim);margin-right:12px}
+.theme-toggle{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .25s}
+.theme-toggle:hover{background:var(--surface-hover);border-color:var(--accent);color:var(--accent)}
+.layout{max-width:1200px;margin:0 auto;padding:72px 2rem 4rem;display:flex;gap:2.5rem}
+.sidebar{width:var(--sidebar-width);flex-shrink:0;position:sticky;top:72px;height:calc(100vh - 88px);overflow-y:auto;padding:1rem 0}
+.sidebar::-webkit-scrollbar{width:3px}.sidebar::-webkit-scrollbar-track{background:transparent}.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.sidebar-nav{list-style:none}.sidebar-nav li{margin-bottom:2px}
+.sidebar-nav a{display:block;padding:6px 12px;font-size:.8rem;color:var(--text-secondary);text-decoration:none;border-radius:var(--radius-sm);border-left:2px solid transparent;transition:all .2s;line-height:1.5}
+.sidebar-nav a:hover{color:var(--accent);background:var(--accent-light)}
+.sidebar-nav a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-light);font-weight:500}
+.sidebar-nav .nav-group{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);padding:16px 12px 6px}
+.content{flex:1;min-width:0;max-width:var(--content-width)}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2.5rem;margin-bottom:2rem;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--morandi-sand),var(--morandi-rose),var(--morandi-sage),var(--morandi-blue))}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);background:var(--accent-light);border:1px solid var(--accent-border);border-radius:999px;padding:4px 14px;margin-bottom:1.25rem}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700;color:var(--heading);line-height:1.3;margin-bottom:.5rem}
+.hero-subtitle{font-size:1rem;color:var(--text-secondary);margin-bottom:1.5rem}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.hero-stat{text-align:center}
+.hero-stat .label{font-size:.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.hero-stat .value{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:600;color:var(--heading)}
+.hero-stat .change{font-size:.72rem;margin-top:2px}
+.change.up{color:var(--green)}.change.down{color:var(--red)}
+.verdict{background:linear-gradient(135deg,var(--surface),var(--bg-alt));border:1px solid var(--border-accent);border-radius:var(--radius-lg);padding:2rem;margin-bottom:2rem;box-shadow:var(--shadow-md);position:relative}
+.verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--morandi-sand);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.verdict-title{font-family:'Noto Serif SC',serif;font-size:1.15rem;font-weight:600;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.verdict p{font-size:.92rem;line-height:1.8;color:var(--text)}.verdict strong{color:var(--heading)}
+.decision-summary{background:var(--surface);border:2px solid var(--morandi-sage);border-radius:var(--radius-lg);padding:1.5rem 2rem;margin-bottom:2rem;box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.25rem;align-items:center}
+.ds-item{text-align:center}
+.ds-item .ds-label{font-size:.68rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.ds-item .ds-value{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--heading)}
+.ds-item .ds-note{font-size:.7rem;color:var(--text-secondary);margin-top:2px}
+.ds-item .ds-value.rating-buy{color:var(--green)}.ds-item .ds-value.rating-hold{color:var(--yellow)}
+.module{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;box-shadow:var(--shadow-sm);transition:box-shadow .3s}
+.module:hover{box-shadow:var(--shadow-md)}
+.module-header{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.module-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.module-num.n1{background:rgba(201,169,160,.2);color:var(--morandi-rose)}
+.module-num.n2{background:rgba(163,176,160,.2);color:var(--morandi-sage)}
+.module-num.n3{background:rgba(196,168,130,.2);color:var(--morandi-sand)}
+.module-num.n4{background:rgba(158,176,188,.2);color:var(--morandi-blue)}
+.module-num.n5{background:rgba(176,160,176,.2);color:var(--morandi-mauve)}
+.module-num.n6{background:rgba(190,168,152,.2);color:var(--morandi-clay)}
+.module-num.n7{background:rgba(201,169,160,.2);color:var(--morandi-rose)}
+.module-num.n8{background:rgba(163,176,160,.2);color:var(--morandi-sage)}
+.module-num.n9{background:rgba(196,168,130,.2);color:var(--morandi-sand)}
+.module-num.n10{background:rgba(158,176,188,.2);color:var(--morandi-blue)}
+.module-num.n11{background:rgba(191,123,110,.15);color:var(--red)}
+.module-num.n12{background:rgba(196,168,130,.2);color:var(--morandi-sand)}
+.module h2{font-family:'Noto Serif SC',serif;font-size:1.2rem;font-weight:600;color:var(--heading)}
+.module h3{font-family:'Noto Serif SC',serif;font-size:1rem;font-weight:600;color:var(--heading);margin:1.5rem 0 .75rem}
+.module h3:first-of-type{margin-top:0}
+.module p,.module li{font-size:.88rem;line-height:1.8;color:var(--text)}
+.module ul,.module ol{padding-left:1.5rem;margin:.5rem 0}.module li{margin-bottom:.3rem}
+.module strong{color:var(--heading);font-weight:600}
+.table-wrapper{overflow-x:auto;margin:1rem 0;border-radius:var(--radius-sm);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.82rem;line-height:1.5}
+thead{background:var(--table-header-bg)}
+th{padding:10px 14px;font-weight:600;color:var(--heading);text-align:left;white-space:nowrap;border-bottom:2px solid var(--border);font-size:.78rem}
+td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:nth-child(even){background:var(--table-stripe)}tr:hover{background:var(--table-hover)}
+td:first-child{font-weight:500;color:var(--heading)}
+.num{font-family:'JetBrains Mono',monospace;font-size:.8rem;text-align:right}th.num{text-align:right}
+.callout{padding:1rem 1.25rem;border-radius:var(--radius-sm);margin:1rem 0;font-size:.85rem;line-height:1.7;border-left:3px solid}
+.callout.info{background:var(--blue-bg);border-color:var(--blue)}
+.callout.success{background:var(--green-bg);border-color:var(--green)}
+.callout.warning{background:var(--yellow-bg);border-color:var(--yellow)}
+.callout.danger{background:var(--red-bg);border-color:var(--red)}
+.callout-title{font-weight:600;color:var(--heading);margin-bottom:4px}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.02em}
+.badge.buy{background:var(--badge-buy-bg);color:var(--badge-buy-text)}
+.badge.sell{background:var(--badge-sell-bg);color:var(--badge-sell-text)}
+.badge.hold{background:var(--badge-hold-bg);color:var(--badge-hold-text)}
+.code-block{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.7;overflow-x:auto;margin:1rem 0;color:var(--text)}
+.highlight-box{background:var(--accent-light);border:1px solid var(--accent-border);border-radius:var(--radius);padding:1.25rem;margin:1rem 0}
+.highlight-box .hl-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600;margin-bottom:.5rem}
+.moat-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.moat-item:last-child{border-bottom:none}
+.moat-label{flex:1;font-size:.85rem;font-weight:500;color:var(--heading)}
+.moat-rating{font-size:.72rem;font-weight:600;padding:2px 10px;border-radius:999px}
+.moat-rating.wide{background:var(--green-bg);color:var(--green)}
+.moat-rating.narrow{background:var(--yellow-bg);color:var(--yellow)}
+.moat-rating.none{background:var(--red-bg);color:var(--red)}
+.scorecard-grid{display:grid;grid-template-columns:1fr;gap:6px;margin:1rem 0}
+.score-row{display:flex;align-items:center;padding:8px 12px;border-radius:var(--radius-sm);background:var(--bg-alt);gap:12px}
+.score-row .criteria{flex:1;font-size:.82rem;color:var(--text)}
+.score-row .score{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600;color:var(--accent);min-width:42px;text-align:center}
+.score-row .dots{display:flex;gap:4px}
+.score-row .dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.score-row .dot.filled{background:var(--morandi-sand)}
+.grade-badge{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;font-family:'Noto Serif SC',serif;font-size:1.5rem;font-weight:700}
+.grade-badge.a{background:var(--green-bg);color:var(--green);border:2px solid var(--green)}
+.grade-badge.b{background:var(--blue-bg);color:var(--blue);border:2px solid var(--blue)}
+.grade-badge.c{background:var(--yellow-bg);color:var(--yellow);border:2px solid var(--yellow)}
+.decision-box{background:var(--surface);border:2px solid var(--green);border-radius:var(--radius-lg);padding:2rem;margin:1.5rem 0}
+.decision-header{display:flex;align-items:center;gap:16px;margin-bottom:1.5rem}
+.decision-rating{font-family:'Noto Serif SC',serif;font-size:1.2rem;font-weight:700;padding:8px 20px;border-radius:var(--radius);background:var(--green-bg);color:var(--green)}
+.decision-price{font-family:'JetBrains Mono',monospace}
+.decision-price .current{font-size:1.8rem;font-weight:700;color:var(--heading)}
+.decision-price .target{font-size:.82rem;color:var(--text-secondary)}
+.disclaimer{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-top:2rem;font-size:.78rem;color:var(--text-dim);line-height:1.7}
+.disclaimer strong{color:var(--text-secondary)}
+.page-footer{text-align:center;padding:2rem 0;margin-top:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text-dim)}
+.page-footer a{color:var(--accent);text-decoration:none}.page-footer a:hover{text-decoration:underline}
+.back-to-top{position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-md);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;opacity:0;transform:translateY(10px);transition:all .3s;z-index:100}
+.back-to-top.visible{opacity:1;transform:translateY(0)}
+.back-to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media(max-width:960px){.sidebar{display:none}.layout{padding:72px 1.25rem 3rem}.hero,.module{padding:1.5rem}}
+@media(max-width:600px){.layout{padding:64px 1rem 2rem}.hero{padding:1.25rem}.hero-stats{grid-template-columns:repeat(2,1fr)}.module{padding:1.25rem}.topbar-meta{display:none}th,td{padding:7px 10px;font-size:.75rem}.decision-summary{grid-template-columns:repeat(2,1fr)}}
+@media print{.topbar,.sidebar,.theme-toggle,.back-to-top{display:none!important}.layout{padding:0}.module{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+
+<nav class="topbar"><div class="topbar-inner">
+  <a href="#" class="topbar-brand"><div class="logo">B</div><span>巴菲特神谕分析师</span></a>
+  <div class="topbar-actions">
+    <span class="topbar-meta">2026-04-09 | HKEX: 00811</span>
+    <button class="theme-toggle" id="themeToggle" title="切换主题" aria-label="Toggle theme"><span id="themeIcon">&#9790;</span></button>
+  </div>
+</div></nav>
+
+<div class="layout">
+
+<aside class="sidebar"><ul class="sidebar-nav" id="sidebarNav">
+  <li class="nav-group">概览</li>
+  <li><a href="#verdict">巴菲特裁决</a></li>
+  <li><a href="#summary">决策摘要</a></li>
+  <li><a href="#overview">公司概览</a></li>
+  <li class="nav-group">基本面</li>
+  <li><a href="#management">管理层评估</a></li>
+  <li><a href="#business">商业模式</a></li>
+  <li><a href="#moat">经济护城河</a></li>
+  <li><a href="#financials">财务分析</a></li>
+  <li><a href="#earningscall">电话会分析</a></li>
+  <li class="nav-group">估值与市场</li>
+  <li><a href="#valuation">多模型估值</a></li>
+  <li><a href="#competition">竞争分析</a></li>
+  <li><a href="#technical">技术面</a></li>
+  <li class="nav-group">风险与决策</li>
+  <li><a href="#catalysts">增长催化剂</a></li>
+  <li><a href="#risk">风险矩阵</a></li>
+  <li><a href="#scorecard">巴菲特计分卡</a></li>
+</ul></aside>
+
+<main class="content">
+
+<!-- ══ Decision Summary (Module 12 摘要前置) ══ -->
+<section class="decision-summary" id="summary">
+  <div class="ds-item"><div class="ds-label">巴菲特计分</div><div class="ds-value">24/36</div><div class="ds-note">B级 · 垄断特许经营</div></div>
+  <div class="ds-item"><div class="ds-label">投资评级</div><div class="ds-value rating-buy">买入</div><div class="ds-note">垄断特许+深度折价</div></div>
+  <div class="ds-item"><div class="ds-label">12个月目标价</div><div class="ds-value">HK$14</div><div class="ds-note">独立估值中位数</div></div>
+  <div class="ds-item"><div class="ds-label">首仓买入价</div><div class="ds-value">HK$11</div><div class="ds-note">FV中位HK$14的80%</div></div>
+  <div class="ds-item"><div class="ds-label">股息率</div><div class="ds-value">7.0%</div><div class="ds-note">RMB 0.61/股</div></div>
+</section>
+
+<!-- ══ Hero ══ -->
+<section class="hero" id="hero">
+  <div class="hero-badge">深度分析报告</div>
+  <h1>新华文轩 00811 深度分析</h1>
+  <p class="hero-subtitle">融合巴菲特投资哲学与现代多维分析框架的机构级深度研究</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="label">股价区间</div><div class="value">52周</div><div class="change down">HK$7.5 - HK$12.5</div></div>
+    <div class="hero-stat"><div class="label">市值</div><div class="value">~HK$35亿</div><div class="change up">A+H合计RMB 120亿</div></div>
+    <div class="hero-stat"><div class="label">PE (TTM)</div><div class="value">~7x</div></div>
+    <div class="hero-stat"><div class="label">ROE</div><div class="value">~13%</div></div>
+    <div class="hero-stat"><div class="label">股息率</div><div class="value">7.0%</div><div class="change up">RMB 0.61/股</div></div>
+    <div class="hero-stat"><div class="label">评级</div><div class="value" style="color:var(--green)">买入</div></div>
+  </div>
+</section>
+
+<!-- ══ Verdict ══ -->
+<section class="verdict" id="verdict">
+  <div class="verdict-title">巴菲特的裁决</div>
+  <p><strong>新华文轩是巴菲特梦想中的"收费桥梁"——四川省1,700万中小学生每年必须使用的教材，只能从这家公司买。</strong> 44年不间断的"课前到书"记录、RMB 117亿年收入、RMB 15.68亿净利润、超过RMB 140亿的现金和投资——这是一门几乎不可能消失的生意。唯一的问题是中国出生率下降——更少的学生意味着更少的教材。但巴菲特会说：即使学生数量每年减少3%，这门垄断生意在10年后仍然会赚RMB 12亿+。以当前的估值水平，你买到的是一座打了7折的收费桥梁。</p>
+</section>
+
+<!-- ══ Module 1 ══ -->
+<section class="module" id="overview">
+  <div class="module-header"><div class="module-num n1">01</div><h2>公司概览与背景</h2></div>
+  <div class="table-wrapper"><table><tbody>
+    <tr><td>代码 / 交易所</td><td>00811 / HKEX + 601811 / SSE</td></tr>
+    <tr><td>市值</td><td class="num">~HK$35亿(H股) / RMB 120亿(A+H)</td></tr>
+    <tr><td>行业</td><td>教育出版发行</td></tr>
+    <tr><td>成立时间</td><td>2005年（前身新华书店）</td></tr>
+    <tr><td>上市</td><td>A+H双重上市（2007港 / 2016沪）</td></tr>
+    <tr><td>总部</td><td>四川成都</td></tr>
+    <tr><td>总股本</td><td class="num">~12.34亿股（含H股~3.47亿）</td></tr>
+    <tr><td>52周价格区间</td><td class="num">HK$7.5 — HK$12.5</td></tr>
+  </tbody></table></div>
+
+  <h3>发展历程</h3>
+  <ul>
+    <li><strong>1949年</strong> — 四川新华书店成立</li>
+    <li><strong>2005年</strong> — 改制为新华文轩</li>
+    <li><strong>2007年</strong> — 港交所上市（00811），国内首家出版发行港股</li>
+    <li><strong>2016年</strong> — 上交所上市（601811），A+H双重上市</li>
+    <li><strong>2019-2022年</strong> — 稳定增长期，年收入110-120亿</li>
+    <li><strong>2025年</strong> — 收入117.32亿（-4.5%），净利15.68亿（+9.6%）</li>
+    <li><strong>2026年</strong> — 全年分红7.53亿，分红率48%</li>
+  </ul>
+
+  <h3>股权结构</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>股东</th><th class="num">持股</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>四川新华出版发行集团</td><td class="num">控股</td><td>国有控股股东</td></tr>
+      <tr><td>四川发展控股</td><td class="num">77.74%</td><td>间接控股</td></tr>
+      <tr><td>四川省国资委</td><td class="num">实控人</td><td>最终实际控制人</td></tr>
+    </tbody>
+  </table></div>
+  <p>典型国有出版企业。四川省国资委通过多层架构控制公司，是中国省级出版发行企业的标准股权模式。</p>
+</section>
+
+<!-- ══ Module 2 ══ -->
+<section class="module" id="management">
+  <div class="module-header"><div class="module-num n2">02</div><h2>管理层评估</h2></div>
+
+  <div class="callout warning"><div class="callout-title">国有企业管理层特征</div>
+    管理层为国资委任命的职业经理人，非创始人/主人翁型经营者。CEO持股极少，管理层激励主要来自行政考核而非股权绑定。
+  </div>
+
+  <div class="table-wrapper"><table>
+    <thead><tr><th>维度</th><th>评估</th><th class="num">评分</th></tr></thead>
+    <tbody>
+      <tr><td>资本配置能力</td><td>48%分红率尚可但不够慷慨，RMB 140亿现金/投资只分7.53亿。大量现金沉淀在账上，资本使用效率有提升空间。</td><td class="num">B-</td></tr>
+      <tr><td>坦诚程度</td><td>年报披露规范，信息透明度符合上市公司要求，但缺乏深度的战略沟通。</td><td class="num">B</td></tr>
+      <tr><td>利益绑定</td><td>国有企业，管理层无显著持股，利益绑定较弱。</td><td class="num">C</td></tr>
+      <tr><td>历史记录</td><td>44年"课前到书"不间断记录，运营执行极其稳定，堪称行业标杆。</td><td class="num">B+</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ══ Module 3 ══ -->
+<section class="module" id="business">
+  <div class="module-header"><div class="module-num n3">03</div><h2>商业模式深度解析</h2></div>
+
+  <div class="callout info"><div class="callout-title">巴菲特的"一句话测试"</div>
+    新华文轩是四川省1,700万中小学生的教材"独家供应商"，靠卖课本和教辅赚钱。
+  </div>
+
+  <h3>收入模型</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>业务板块</th><th class="num">收入占比</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>教材教辅发行</td><td class="num">~80%（~RMB 50亿）</td><td>核心利润来源，垄断性业务</td></tr>
+      <tr><td>一般图书零售</td><td class="num">~15%</td><td>通过新华书店网络销售</td></tr>
+      <tr><td>出版及其他</td><td class="num">~5%</td><td>自有出版物+其他</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>垄断地位</h3>
+  <ul>
+    <li><strong>四川省唯一</strong>小学至高中非政府资助教材发行商</li>
+    <li><strong>小学/初中</strong>政府资助教材总供货商</li>
+    <li><strong>若干类别</strong>独家出版权</li>
+  </ul>
+
+  <h3>刚需属性</h3>
+  <div class="callout success"><div class="callout-title">教材是强制消费</div>
+    教材不受经济周期影响——无论GDP增长还是衰退，学生每年开学都必须拿到课本。这是巴菲特最喜欢的"必需消费品"逻辑的极致体现。
+  </div>
+
+  <div class="callout danger"><div class="callout-title">核心风险</div>
+    出生率下降 → 学生减少 → 教材需求萎缩。这是唯一真正威胁这门生意的结构性因素。
+  </div>
+</section>
+
+<!-- ══ Module 4 ══ -->
+<section class="module" id="moat">
+  <div class="module-header"><div class="module-num n4">04</div><h2>经济护城河分析</h2></div>
+
+  <div class="moat-item"><span class="moat-label">网络效应</span><span class="moat-rating none">无</span></div>
+  <p style="font-size:.85rem;margin:.5rem 0 1rem;color:var(--text-secondary)">教材发行不存在网络效应。</p>
+
+  <div class="moat-item"><span class="moat-label">转换成本</span><span class="moat-rating wide">宽</span></div>
+  <p style="font-size:.85rem;margin:.5rem 0 1rem;color:var(--text-secondary)">学校和教育局不可能更换教材供应商——这是制度性锁定，不是市场竞争的结果，而是政策授权的垄断。转换成本是无穷大的。</p>
+
+  <div class="moat-item"><span class="moat-label">成本优势</span><span class="moat-rating narrow">窄</span></div>
+  <p style="font-size:.85rem;margin:.5rem 0 1rem;color:var(--text-secondary)">省内拥有完整的仓储物流网络，但成本优势并非独有，其他省级发行商也有类似能力。</p>
+
+  <div class="moat-item"><span class="moat-label">无形资产</span><span class="moat-rating wide">宽</span></div>
+  <p style="font-size:.85rem;margin:.5rem 0 1rem;color:var(--text-secondary)"><strong>最核心的护城河。</strong>政府授予的教材发行专营权+独家出版权，受法律保护的垄断地位。这不是品牌或专利——这是政府许可的特许经营权，是最坚固的护城河类型之一。</p>
+
+  <div class="moat-item"><span class="moat-label">有效规模</span><span class="moat-rating wide">宽</span></div>
+  <p style="font-size:.85rem;margin:.5rem 0 1rem;color:var(--text-secondary)">四川教材市场只需要一个发行商，新华文轩就是那个。市场规模不支持第二个进入者——典型的自然垄断+行政垄断双重保护。</p>
+
+  <div class="highlight-box" style="margin-top:1.5rem">
+    <div class="hl-label">护城河总评</div>
+    <p style="font-size:.88rem"><strong>宽护城河，趋势：稳定。</strong> 这是中国最纯粹的"特许经营权"之一。护城河不会变窄——除非国家教材发行政策根本性改变。10年后护城河一样宽，只是过桥的车（学生）变少了。</p>
+  </div>
+</section>
+
+<!-- ══ Module 5 ══ -->
+<section class="module" id="financials">
+  <div class="module-header"><div class="module-num n5">05</div><h2>财务深度分析</h2></div>
+
+  <h3>2025年业绩</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>指标</th><th class="num">上半年</th><th class="num">前三季度</th><th class="num">全年</th></tr></thead>
+    <tbody>
+      <tr><td>营收（亿RMB）</td><td class="num">55.27</td><td class="num">—</td><td class="num">117.32</td></tr>
+      <tr><td>同比增速</td><td class="num">-4.5%</td><td class="num">—</td><td class="num">-4.5%</td></tr>
+      <tr><td>净利润（亿RMB）</td><td class="num">8.57</td><td class="num">9.77</td><td class="num">15.68</td></tr>
+      <tr><td>净利润增速</td><td class="num">+19.7%</td><td class="num">+9.6%</td><td class="num">+9.6%</td></tr>
+      <tr><td>毛利率</td><td class="num">39.05%</td><td class="num">—</td><td class="num">~37%</td></tr>
+      <tr><td>净利率</td><td class="num">16.28%</td><td class="num">—</td><td class="num">~13.4%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout success"><div class="callout-title">收入降、利润升——成本控制能力突出</div>
+    尽管收入同比下降4.5%，但净利润反而增长9.6%。这说明管理层在成本控制上做得相当出色——用更少的收入创造了更多的利润。
+  </div>
+
+  <h3>多年利润表趋势（2022-2025）</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>指标</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th></tr></thead>
+    <tbody>
+      <tr><td>营收（亿RMB）</td><td class="num">~119</td><td class="num">~120</td><td class="num">~121</td><td class="num">117.32</td></tr>
+      <tr><td>净利润（亿RMB）</td><td class="num">~15.0</td><td class="num">~15.79</td><td class="num">~15.50</td><td class="num">15.68</td></tr>
+      <tr><td>毛利率</td><td class="num">~36%</td><td class="num">~37%</td><td class="num">~37%</td><td class="num">~37%</td></tr>
+      <tr><td>净利率</td><td class="num">~12.5%</td><td class="num">~13%</td><td class="num">~13%</td><td class="num">~13.4%</td></tr>
+      <tr><td>ROE</td><td class="num">~12%</td><td class="num">~13%</td><td class="num">~14%</td><td class="num">~13%</td></tr>
+      <tr><td>ROIC</td><td class="num" colspan="4" style="text-align:center">~9.5%（稳定）</td></tr>
+    </tbody>
+  </table></div>
+  <p>四年间收入几乎持平（119→117亿），净利润稳定在RMB 15-16亿区间。这是一门<strong>"没有增长但极其稳定"</strong>的生意——正是巴菲特欣赏的"永续现金流"类型。毛利率和净利率都在缓慢改善。</p>
+
+  <h3>资产负债表</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>指标</th><th class="num">数值</th><th>评估</th></tr></thead>
+    <tbody>
+      <tr><td>现金+投资</td><td class="num">RMB 140+亿</td><td style="color:var(--green)">超过市值！</td></tr>
+      <tr><td>有息负债</td><td class="num">极低</td><td style="color:var(--green)">几乎无杠杆</td></tr>
+      <tr><td>负债率</td><td class="num">34%</td><td style="color:var(--green)">保守</td></tr>
+      <tr><td>流动比率</td><td class="num">高</td><td style="color:var(--green)">安全</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout info"><div class="callout-title">巴菲特视角：现金比市值还多</div>
+    RMB 140亿的现金和投资，超过了公司RMB 120亿的A+H合计市值。这意味着你以当前价格买入，理论上光是公司账上的现金就已经覆盖了你的全部投资——运营业务相当于"白送"。问题在于：国企的现金是否能真正回馈股东？
+  </div>
+
+  <h3>所有者盈余计算（2025年）</h3>
+  <div class="code-block">
+所有者盈余 = 净利润 RMB 15.68亿
+  + 折旧与摊销 ~RMB 3.5亿
+  + 股权激励费用 ~RMB 0.3亿
+  - 维护性资本开支 ~RMB -2.5亿
+  ≈ RMB 17亿 ≈ HK$18.6亿
+
+所有者盈余/股 = RMB 17亿 / 12.34亿股 = RMB 1.38/股
+所有者盈余收益率 = RMB 17亿 / RMB 120亿（市值）= 14.2%
+  </div>
+  <p><strong>14.2%的所有者盈余收益率</strong>——这意味着按当前价格买入，每年可以获得14.2%的现金回报（如果管理层把所有盈余都分给股东的话）。即使只分一半（目前48%分红率），你也能拿到7%的股息。</p>
+</section>
+
+<!-- ══ Module 6 ══ -->
+<section class="module" id="earningscall">
+  <div class="module-header"><div class="module-num n6">06</div><h2>电话会/年报分析</h2></div>
+
+  <div class="callout warning"><div class="callout-title">国企覆盖特征</div>
+    作为国有出版企业，新华文轩的分析师覆盖有限，没有典型的季度电话会。信息主要来自年报和公告。
+  </div>
+
+  <h3>2025年报核心要点</h3>
+  <ul>
+    <li><strong>收入微降</strong>：因四川K12学生数量减少，教材发行收入略有下降</li>
+    <li><strong>利润逆势增长</strong>：通过成本控制和运营效率提升，净利润反而增长9.6%</li>
+    <li><strong>分红稳定</strong>：全年分红RMB 7.53亿，分红率48%</li>
+    <li><strong>AI探索</strong>：AI在教育领域的应用正在探索中，但尚处于早期阶段</li>
+    <li><strong>无具体前瞻指引</strong>：国企风格，不提供量化的业绩预测</li>
+  </ul>
+</section>
+
+<!-- ══ Module 7 ══ -->
+<section class="module" id="valuation">
+  <div class="module-header"><div class="module-num n7">07</div><h2>多模型估值</h2></div>
+
+  <h3>1. 相对估值</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>公司</th><th class="num">PE (TTM)</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>新华文轩（00811）</td><td class="num">~7x</td><td>本报告标的</td></tr>
+      <tr><td>凤凰传媒</td><td class="num">~12x</td><td>江苏省级出版龙头</td></tr>
+      <tr><td>中南传媒</td><td class="num">~10x</td><td>湖南省级出版龙头</td></tr>
+    </tbody>
+  </table></div>
+  <p>新华文轩的PE大幅低于同行，主要是H股折价+国企折价。相对于可比公司，估值有40-70%的折让。</p>
+
+  <h3>2. DCF估值（三种情景）</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>假设</th><th class="num">悲观</th><th class="num">基准</th><th class="num">乐观</th></tr></thead>
+    <tbody>
+      <tr><td>所有者盈余增速</td><td class="num">-3%/年</td><td class="num">0%</td><td class="num">+2%</td></tr>
+      <tr><td>WACC</td><td class="num">10%</td><td class="num">9%</td><td class="num">8%</td></tr>
+      <tr><td>终端倍数</td><td class="num">5x</td><td class="num">7x</td><td class="num">9x</td></tr>
+      <tr><td>运营业务价值（亿RMB）</td><td class="num">103</td><td class="num">119</td><td class="num">153</td></tr>
+      <tr><td>+ 现金/投资价值（亿RMB）</td><td class="num">80</td><td class="num">90</td><td class="num">100</td></tr>
+      <tr><td>企业总价值（亿RMB）</td><td class="num">183</td><td class="num">209</td><td class="num">253</td></tr>
+      <tr><td>HK$/股（RMB→HK$ ×1.09）</td><td class="num">HK$16.2</td><td class="num">HK$18.5</td><td class="num">HK$22.4</td></tr>
+      <tr><td>AH+SOE折价 (25%)</td><td class="num"><strong>HK$12.2</strong></td><td class="num"><strong>HK$14.8</strong></td><td class="num"><strong>HK$17.9</strong></td></tr>
+      <tr><td>概率权重</td><td class="num">30%</td><td class="num">50%</td><td class="num">20%</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>概率加权公允价值：~HK$14.3/股</strong></p>
+
+  <h3>3. 所有者盈余收益率</h3>
+  <p>RMB 17亿所有者盈余 / RMB 120亿市值 = <strong>14.2%</strong>。远超10%的投资门槛。</p>
+
+  <h3>4. DDM（股利折现模型）</h3>
+  <p>HK$0.67股息 / (8%折现率 - 1%增长率) = <strong>HK$9.6/股</strong>。DDM给出保守估值，因为当前分红率仅48%——如果分红率提升至60-70%，DDM估值将大幅上升。</p>
+
+  <h3>5. NAV / 净资产价值</h3>
+  <p>仅现金和投资 RMB 140亿 &gt; 市值 RMB 120亿。<strong>按当前价格买入，你获得的现金就已经超过了你付出的价格。</strong></p>
+
+  <h3>6. 反向DCF</h3>
+  <p>当前HK$9.5的股价隐含：市场定价的假设是所有者盈余每年永久下降5%。这意味着市场认为四川的学生将以每年5%的速度减少并永不停止——这过于悲观了。</p>
+
+  <h3>估值汇总</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>方法</th><th class="num">估值</th><th>适用性</th></tr></thead>
+    <tbody>
+      <tr><td>DCF（概率加权）</td><td class="num">HK$14.3</td><td><span class="badge buy">核心方法</span></td></tr>
+      <tr><td>所有者盈余收益率</td><td class="num">14.2%</td><td><span class="badge buy">核心方法</span></td></tr>
+      <tr><td>NAV</td><td class="num">&gt;市值</td><td><span class="badge buy">核心方法</span></td></tr>
+      <tr><td>DDM</td><td class="num">HK$9.6</td><td><span class="badge hold">参考（低payout）</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="highlight-box">
+    <div class="hl-label">综合合理价值</div>
+    <p style="font-size:.92rem"><strong>HK$12 - HK$16，中位数HK$14。</strong> 这是一个"政府垄断收费站"以7x PE和7%股息率出售。RMB 140亿现金/投资甚至超过了整个公司市值。核心风险不是业务质量，而是国企治理——现金能否真正回馈股东。</p>
+  </div>
+</section>
+
+<!-- ══ Module 8 ══ -->
+<section class="module" id="competition">
+  <div class="module-header"><div class="module-num n8">08</div><h2>竞争与行业分析</h2></div>
+
+  <h3>省级出版发行企业对比</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>公司</th><th>省份</th><th class="num">营收（亿RMB）</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>凤凰传媒</td><td>江苏</td><td class="num">~136</td><td>人口大省，规模最大</td></tr>
+      <tr><td>中南传媒</td><td>湖南</td><td class="num">~136</td><td>教育出版+数字化领先</td></tr>
+      <tr><td>山东出版</td><td>山东</td><td class="num">~121</td><td>人口大省</td></tr>
+      <tr><td>新华文轩</td><td>四川</td><td class="num">~117</td><td>西南最大，本报告标的</td></tr>
+    </tbody>
+  </table></div>
+  <p>每家省级出版企业都拥有各自省份的教材发行垄断地位——它们之间几乎不存在竞争关系。行业整体增速2-3%，出生率下降是共同的结构性逆风。</p>
+
+  <h3>波特五力</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>力量</th><th class="num">强度</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>新进入者威胁</td><td class="num" style="color:var(--green)">极低</td><td>政府授权许可制，新进入者几乎不可能</td></tr>
+      <tr><td>供应商议价力</td><td class="num" style="color:var(--green)">低</td><td>印刷厂充裕，议价权在发行商</td></tr>
+      <tr><td>买方议价力</td><td class="num" style="color:var(--green)">低</td><td>学校必须采购，无替代选择</td></tr>
+      <tr><td>替代品威胁</td><td class="num" style="color:var(--yellow)">中等</td><td>数字化教材长期可能替代纸质教材</td></tr>
+      <tr><td>行业竞争</td><td class="num" style="color:var(--green)">极低</td><td>区域垄断，省际不竞争</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ══ Module 9 ══ -->
+<section class="module" id="technical">
+  <div class="module-header"><div class="module-num n9">09</div><h2>技术面与K线分析</h2></div>
+  <div class="callout info"><div class="callout-title">巴菲特声明</div>巴菲特本人不使用技术分析。本节作为完整性补充，供交易型投资者参考。</div>
+
+  <h3>趋势分析</h3>
+  <ul>
+    <li><strong>长期趋势</strong>：HK$7 - HK$12区间长期横盘震荡，无明显趋势方向</li>
+    <li><strong>中期趋势</strong>：在52周区间HK$7.5 - HK$12.5内运行</li>
+    <li><strong>股息支撑</strong>：7%的股息率在股价下行时提供了天然的估值底部</li>
+  </ul>
+
+  <p>技术面缺乏明确方向，但对于价值投资者而言，横盘震荡中收取7%股息正是理想的持有场景——你不需要股价上涨也能获得回报。</p>
+</section>
+
+<!-- ══ Module 10 ══ -->
+<section class="module" id="catalysts">
+  <div class="module-header"><div class="module-num n10">10</div><h2>增长催化剂与前景展望</h2></div>
+
+  <h3>短期催化剂（6个月内）</h3>
+  <ul>
+    <li><strong>2025年报正式发布（4月23日）</strong>：确认全年业绩和分红方案</li>
+    <li><strong>末期分红执行</strong>：7%股息率对收益型资金有强吸引力</li>
+    <li><strong>分红率可能提升</strong>：参考同行60-70%的分红率，48%有提升空间</li>
+  </ul>
+
+  <h3>中长期催化剂（1-3年）</h3>
+  <ul>
+    <li><strong>AI教育产品</strong>：AI+教育赛道的探索可能带来新的增长点</li>
+    <li><strong>分红率提升至60-70%</strong>：参考凤凰传媒、中南传媒等可比公司的分红率</li>
+    <li><strong>国企改革催化</strong>：国资委推动的提质增效、市值管理等政策</li>
+  </ul>
+</section>
+
+<!-- ══ Module 11 ══ -->
+<section class="module" id="risk">
+  <div class="module-header"><div class="module-num n11">11</div><h2>风险矩阵</h2></div>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>风险类型</th><th class="num">评分</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>人口风险</td><td class="num" style="color:var(--red)">4/5</td><td><strong>最大风险。</strong>中国出生率持续下降，四川K12学生数量将持续缩减。这是确定性的长期逆风。</td></tr>
+      <tr><td>监管/政策风险</td><td class="num" style="color:var(--yellow)">3/5</td><td>教材定价由政府控制，发行政策可能变化。虽然短期概率低，但政策变化的影响会是根本性的。</td></tr>
+      <tr><td>经营风险</td><td class="num" style="color:var(--green)">2/5</td><td>垄断地位极稳，44年运营记录。但收入依赖政策授权而非市场竞争力。</td></tr>
+      <tr><td>宏观风险</td><td class="num" style="color:var(--green)">2/5</td><td>教材是刚需消费，受经济周期影响极小。</td></tr>
+      <tr><td>竞争风险</td><td class="num" style="color:var(--green)">1/5</td><td>教材发行几乎无竞争。省级垄断格局极其稳固。</td></tr>
+      <tr><td>估值风险</td><td class="num" style="color:var(--green)">1/5</td><td>7x PE + 7%股息 + 现金&gt;市值——下行空间极为有限。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout danger" style="margin-top:1.5rem">
+    <div class="callout-title">黑天鹅情景</div>
+    <strong>最坏情况：</strong>国家取消省级教材发行专营制度，全面开放教材发行市场 → 垄断地位丧失 → 估值腰斩。<strong>概率评估：3-5%。</strong><br>
+    这一情景虽然概率极低，但影响是毁灭性的。当前的分析建立在"专营权持续"的前提之上。如果该前提被打破，所有估值模型都需要重新计算。
+  </div>
+</section>
+
+<!-- ══ Module 12 ══ -->
+<section class="module" id="scorecard">
+  <div class="module-header"><div class="module-num n12">12</div><h2>巴菲特计分卡与投资决策</h2></div>
+
+  <h3>巴菲特计分卡（满分36分）</h3>
+  <div class="scorecard-grid">
+    <div class="score-row"><span class="criteria">业务是否易于理解</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></div><span class="score">3/3</span></div>
+    <div class="score-row"><span class="criteria">经营历史是否一致</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></div><span class="score">3/3</span></div>
+    <div class="score-row"><span class="criteria">长期前景是否良好</span><div class="dots"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></div><span class="score">1/3</span></div>
+    <div class="score-row"><span class="criteria">管理层坦诚与理性</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div><span class="score">2/3</span></div>
+    <div class="score-row"><span class="criteria">主人翁经营心态</span><div class="dots"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></div><span class="score">1/3</span></div>
+    <div class="score-row"><span class="criteria">高ROE低负债</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div><span class="score">2/3</span></div>
+    <div class="score-row"><span class="criteria">强劲自由现金流</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div><span class="score">2/3</span></div>
+    <div class="score-row"><span class="criteria">宽广经济护城河</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></div><span class="score">3/3</span></div>
+    <div class="score-row"><span class="criteria">保守会计处理</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div><span class="score">2/3</span></div>
+    <div class="score-row"><span class="criteria">存在安全边际</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div><span class="score">2/3</span></div>
+    <div class="score-row"><span class="criteria">定价能力（抗通胀）</span><div class="dots"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></div><span class="score">1/3</span></div>
+    <div class="score-row"><span class="criteria">低资本再投入需求</span><div class="dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div><span class="score">2/3</span></div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:16px;margin:1.5rem 0">
+    <div class="grade-badge b">B</div>
+    <div>
+      <div style="font-family:'Noto Serif SC',serif;font-size:1.1rem;font-weight:600;color:var(--heading)">总分：24/36 — 垄断特许经营</div>
+      <div style="font-size:.82rem;color:var(--text-secondary)">B级 (24-29分)：宽护城河（垄断！）和极低估值是核心亮点，出生率下降和国企治理是主要扣分项</div>
+    </div>
+  </div>
+
+  <h3>投资决策</h3>
+  <div class="decision-box">
+    <div class="decision-header">
+      <div class="decision-rating">买入</div>
+      <div class="decision-price"><div class="current">HK$14</div><div class="target">12个月目标价：HK$14（独立估值中位数）</div></div>
+    </div>
+
+    <h3>12个月目标价</h3>
+    <div class="table-wrapper"><table>
+      <thead><tr><th>情景</th><th class="num">目标价</th><th class="num">概率</th><th>触发条件</th></tr></thead>
+      <tbody>
+        <tr><td>乐观</td><td class="num">HK$16</td><td class="num">20%</td><td>分红率大幅提升 + 国企改革催化</td></tr>
+        <tr><td>基准</td><td class="num">HK$14</td><td class="num">50%</td><td>估值修复 + 稳定分红</td></tr>
+        <tr><td>悲观</td><td class="num">HK$11</td><td class="num">30%</td><td>出生率加速下降 + 市场情绪恶化</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>建仓策略</h3>
+    <div class="table-wrapper"><table>
+      <thead><tr><th>仓位</th><th class="num">价位</th><th class="num">比例</th><th>逻辑</th></tr></thead>
+      <tbody>
+        <tr><td>首仓</td><td class="num">HK$11</td><td class="num">40%</td><td>FV中位HK$14的80%</td></tr>
+        <tr><td>二仓</td><td class="num">HK$10</td><td class="num">35%</td><td>深度折价加仓</td></tr>
+        <tr><td>三仓</td><td class="num">HK$8</td><td class="num">25%</td><td>极端悲观加仓</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>止盈策略（无止损）</h3>
+    <ul>
+      <li><strong>止盈①</strong>：HK$13（减仓30%）</li>
+      <li><strong>止盈②</strong>：HK$14（减仓30%）</li>
+      <li><strong>止盈③</strong>：HK$16（清仓）</li>
+    </ul>
+
+    <h3>仓位建议</h3>
+    <ul>
+      <li><strong>建议仓位</strong>：投资组合的3-5%（收益+价值双重属性，适合中等仓位）</li>
+      <li><strong>持有周期</strong>：长期持有（3-5年），收息+等待估值修复</li>
+      <li><strong>投资属性</strong>：收益型 + 价值型</li>
+    </ul>
+  </div>
+
+  <h3>关键监控指标</h3>
+  <ul>
+    <li>四川K12学生数量变化（核心驱动因素）</li>
+    <li>分红率是否从48%提升至更高水平</li>
+    <li>现金是否被低效投资或非生产性消耗</li>
+    <li>教材发行政策是否有变化迹象</li>
+  </ul>
+
+  <h3>事件时间表</h3>
+  <div class="table-wrapper"><table>
+    <thead><tr><th>日期</th><th>事件</th><th>重要性</th></tr></thead>
+    <tbody>
+      <tr><td>2026-04-23</td><td>2025年报正式发布</td><td><span class="badge sell">高</span></td></tr>
+      <tr><td>2026-05</td><td>末期分红除权</td><td><span class="badge hold">中</span></td></tr>
+      <tr><td>2026-08</td><td>中期业绩</td><td><span class="badge hold">中</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout success"><div class="callout-title">下一个催化剂</div>
+    <strong>4月23日年报正式发布 + 末期分红确认</strong>是最近的关键时间点。需要验证：(1) 全年分红方案是否如预期；(2) 管理层对出生率影响的评估；(3) 现金使用计划。这是重新审视本分析的时间点。
+  </div>
+</section>
+
+<div class="disclaimer">
+  <strong>免责声明：</strong>本分析仅供教育和研究用途，不构成投资建议。"巴菲特"视角是一个受沃伦·巴菲特公开表述的投资原则启发的分析框架——它并不代表沃伦·巴菲特本人对任何具体公司的观点。所有投资都有风险，请在做出投资决策前咨询合格的财务顾问。
+</div>
+
+<footer class="page-footer">
+  <p>Generated by <strong>巴菲特神谕分析师</strong> &middot; <a href="https://github.com/JaceXie" target="_blank" rel="noopener">@JaceXie</a></p>
+  <p style="margin-top:4px">分析日期：2026-04-09 &middot; 数据来源：HKEX, SSE, 证券时报, 东方财富</p>
+</footer>
+
+</main>
+</div>
+
+<button class="back-to-top" id="backToTop" title="回到顶部" aria-label="Back to top">&#8593;</button>
+
+<script>
+(function(){
+  var html=document.documentElement,toggle=document.getElementById('themeToggle'),icon=document.getElementById('themeIcon');
+  var saved=localStorage.getItem('xinhua-theme');
+  if(saved)html.setAttribute('data-theme',saved);
+  else if(window.matchMedia('(prefers-color-scheme:dark)').matches)html.setAttribute('data-theme','dark');
+  function updateIcon(){icon.innerHTML=html.getAttribute('data-theme')==='dark'?'&#9788;':'&#9790;'}
+  updateIcon();
+  toggle.addEventListener('click',function(){var n=html.getAttribute('data-theme')==='dark'?'light':'dark';html.setAttribute('data-theme',n);localStorage.setItem('xinhua-theme',n);updateIcon()});
+  var sections=document.querySelectorAll('.module,.verdict,.hero,.decision-summary');
+  var navLinks=document.querySelectorAll('.sidebar-nav a');
+  function updateActive(){var c='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-100)c=s.id});navLinks.forEach(function(l){l.classList.remove('active');if(l.getAttribute('href')==='#'+c)l.classList.add('active')})}
+  window.addEventListener('scroll',updateActive,{passive:true});updateActive();
+  var btn=document.getElementById('backToTop');
+  window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>400)},{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  navLinks.forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+})();
+</script>
+</body>
+</html>
